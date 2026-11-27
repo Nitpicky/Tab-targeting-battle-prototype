@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponKitDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="1_nhc20"]
+[ext_resource type="Resource" path="res://content/abilities/sword/rising_slash.tres" id="2_ystub"]
+[ext_resource type="Resource" path="res://content/abilities/sword/backstab_flurry.tres" id="3_uhx6t"]
+[ext_resource type="Resource" path="res://content/abilities/sword/whirlwind.tres" id="4_tt5cu"]
+[ext_resource type="Resource" path="res://content/abilities/sword/auto_1.tres" id="5_6k6mg"]
+[ext_resource type="Resource" path="res://content/abilities/sword/auto_2.tres" id="6_8m8e6"]
+[ext_resource type="Resource" path="res://content/abilities/sword/auto_3.tres" id="7_a51bs"]
+[ext_resource type="Script" path="res://resources/kit/weapon_kit_def.gd" id="8_rv7mj"]
+[ext_resource type="Resource" path="res://content/abilities/sword/blade_tempest.tres" id="9_sbntg"]
+
+[resource]
+script = ExtResource("8_rv7mj")
+id = &"sword"
+display_name = "Sword"
+color = Color(0.8, 0.85, 0.9, 1)
+auto_chain = Array[ExtResource("1_nhc20")]([ExtResource("5_6k6mg"), ExtResource("6_8m8e6"), ExtResource("7_a51bs")])
+arts = Array[ExtResource("1_nhc20")]([ExtResource("2_ystub"), ExtResource("3_uhx6t"), ExtResource("4_tt5cu")])
+special = ExtResource("9_sbntg")

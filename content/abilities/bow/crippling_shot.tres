@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="1_0rek3"]
+[ext_resource type="Script" path="res://resources/ability/bonus_condition.gd" id="2_tg42m"]
+[ext_resource type="Script" path="res://resources/ability/positional_condition.gd" id="3_6vjdg"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="4_8e148"]
+[ext_resource type="Script" path="res://resources/ability/auto_charge_cooldown.gd" id="5_8whpt"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="6_jrjp2"]
+[ext_resource type="Script" path="res://resources/effect/apply_status_effect.gd" id="7_ibkkd"]
+[ext_resource type="Resource" path="res://content/statuses/crippled.tres" id="8_if16l"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="9_ivpg1"]
+
+[sub_resource type="Resource" id="Resource_rvskc"]
+script = ExtResource("3_6vjdg")
+required = 3
+
+[sub_resource type="Resource" id="Resource_gsb74"]
+script = ExtResource("1_0rek3")
+bonus_name = &"flank_shot"
+conditions = Array[ExtResource("2_tg42m")]([SubResource("Resource_rvskc")])
+special_charge = 30.0
+
+[sub_resource type="Resource" id="Resource_7tgql"]
+script = ExtResource("5_8whpt")
+
+[sub_resource type="Resource" id="Resource_htdx6"]
+script = ExtResource("6_jrjp2")
+power = 1.2
+
+[sub_resource type="Resource" id="Resource_n7qwy"]
+script = ExtResource("7_ibkkd")
+status = ExtResource("8_if16l")
+
+[resource]
+script = ExtResource("9_ivpg1")
+id = &"crippling_shot"
+display_name = "Crippling Shot"
+max_range = 18.0
+recovery = 0.4
+cooldown = SubResource("Resource_7tgql")
+effects = Array[ExtResource("4_8e148")]([SubResource("Resource_htdx6"), SubResource("Resource_n7qwy")])
+bonuses = Array[ExtResource("1_0rek3")]([SubResource("Resource_gsb74")])

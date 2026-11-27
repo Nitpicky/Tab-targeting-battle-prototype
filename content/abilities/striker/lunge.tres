@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="1_42hjf"]
+[ext_resource type="Script" path="res://resources/ability/bonus_condition.gd" id="2_461n0"]
+[ext_resource type="Script" path="res://resources/ability/cancel_condition.gd" id="3_16xjk"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="4_cmk8a"]
+[ext_resource type="Script" path="res://resources/ability/time_cooldown.gd" id="5_axg3t"]
+[ext_resource type="Script" path="res://resources/effect/displace_effect.gd" id="6_hpipf"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="7_ffemm"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="8_0rws7"]
+
+[sub_resource type="Resource" id="Resource_x05hs"]
+script = ExtResource("3_16xjk")
+from = 0
+
+[sub_resource type="Resource" id="Resource_1fnxj"]
+script = ExtResource("1_42hjf")
+bonus_name = &"lunge_cancel"
+conditions = Array[ExtResource("2_461n0")]([SubResource("Resource_x05hs")])
+damage_multiplier = 1.2
+special_charge = 25.0
+
+[sub_resource type="Resource" id="Resource_cv766"]
+script = ExtResource("5_axg3t")
+seconds = 9.0
+
+[sub_resource type="Resource" id="Resource_gir80"]
+script = ExtResource("6_hpipf")
+distance = 6.0
+recipient = 1
+
+[sub_resource type="Resource" id="Resource_n5mlo"]
+script = ExtResource("7_ffemm")
+power = 1.3
+
+[resource]
+script = ExtResource("8_0rws7")
+id = &"lunge"
+display_name = "Lunge"
+max_range = 7.0
+cast_time = 0.25
+cooldown = SubResource("Resource_cv766")
+effects = Array[ExtResource("4_cmk8a")]([SubResource("Resource_gir80"), SubResource("Resource_n5mlo")])
+bonuses = Array[ExtResource("1_42hjf")]([SubResource("Resource_1fnxj")])

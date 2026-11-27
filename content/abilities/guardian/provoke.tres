@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="1_yiydi"]
+[ext_resource type="Script" path="res://resources/ability/time_cooldown.gd" id="2_2o420"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="3_nh3ig"]
+[ext_resource type="Script" path="res://resources/effect/enmity_effect.gd" id="4_66q6p"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="5_vknkk"]
+
+[sub_resource type="Resource" id="Resource_28esk"]
+script = ExtResource("2_2o420")
+seconds = 12.0
+
+[sub_resource type="Resource" id="Resource_t73go"]
+script = ExtResource("4_66q6p")
+amount = 2000.0
+
+[resource]
+script = ExtResource("5_vknkk")
+id = &"provoke"
+display_name = "Provoke"
+color = Color(0.4, 0.7, 1, 1)
+max_range = 15.0
+cast_time = 0.2
+recovery = 0.4
+cooldown = SubResource("Resource_28esk")
+effects = Array[ExtResource("3_nh3ig")]([SubResource("Resource_t73go")])

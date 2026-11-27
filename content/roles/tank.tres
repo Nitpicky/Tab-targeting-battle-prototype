@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="RoleDef" format=3]
+
+[ext_resource type="Script" path="res://resources/shape/shape_def.gd" id="1_p3pr6"]
+[ext_resource type="Resource" path="res://content/statuses/guarded.tres" id="2_q8u4f"]
+[ext_resource type="Script" path="res://resources/kit/role_def.gd" id="3_brxy4"]
+[ext_resource type="Script" path="res://resources/stats/stat_modifier.gd" id="4_xq0i4"]
+
+[sub_resource type="Resource" id="Resource_dlgg0"]
+script = ExtResource("1_p3pr6")
+radius = 6.0
+
+[sub_resource type="Resource" id="Resource_vc314"]
+script = ExtResource("4_xq0i4")
+stat = &"enmity_gen_mult"
+percent = 1.5
+
+[sub_resource type="Resource" id="Resource_qq0on"]
+script = ExtResource("4_xq0i4")
+stat = &"max_hp"
+percent = 0.3
+
+[sub_resource type="Resource" id="Resource_2xnp1"]
+script = ExtResource("4_xq0i4")
+stat = &"defense"
+percent = 0.5
+
+[resource]
+script = ExtResource("3_brxy4")
+id = &"tank"
+display_name = "Tank"
+color = Color(0.35, 0.65, 1, 1)
+stat_modifiers = Array[ExtResource("4_xq0i4")]([SubResource("Resource_vc314"), SubResource("Resource_qq0on"), SubResource("Resource_2xnp1")])
+passive_enmity_per_second = 40.0
+aura_shape = SubResource("Resource_dlgg0")
+aura_status = ExtResource("2_q8u4f")

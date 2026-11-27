@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="AbilityRotationDef" format=3]
+
+[ext_resource type="Script" path="res://resources/kit/rotation_entry.gd" id="1_e2nr8"]
+[ext_resource type="Resource" path="res://content/abilities/golem/shockwave.tres" id="2_c8d1w"]
+[ext_resource type="Resource" path="res://content/abilities/golem/charge_line.tres" id="3_8y1ki"]
+[ext_resource type="Resource" path="res://content/abilities/golem/cleave.tres" id="4_gm406"]
+[ext_resource type="Resource" path="res://content/abilities/golem/ground_slam.tres" id="5_pbkxe"]
+[ext_resource type="Script" path="res://resources/kit/ability_rotation_def.gd" id="6_yiiur"]
+
+[sub_resource type="Resource" id="Resource_cfudr"]
+script = ExtResource("1_e2nr8")
+ability = ExtResource("2_c8d1w")
+initial_delay = 16.0
+
+[sub_resource type="Resource" id="Resource_coq5v"]
+script = ExtResource("1_e2nr8")
+ability = ExtResource("3_8y1ki")
+initial_delay = 12.0
+
+[sub_resource type="Resource" id="Resource_plaft"]
+script = ExtResource("1_e2nr8")
+ability = ExtResource("4_gm406")
+initial_delay = 8.0
+
+[sub_resource type="Resource" id="Resource_ho4vy"]
+script = ExtResource("1_e2nr8")
+ability = ExtResource("5_pbkxe")
+initial_delay = 4.0
+
+[resource]
+script = ExtResource("6_yiiur")
+entries = Array[ExtResource("1_e2nr8")]([SubResource("Resource_cfudr"), SubResource("Resource_coq5v"), SubResource("Resource_plaft"), SubResource("Resource_ho4vy")])

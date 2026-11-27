@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="1_jycpd"]
+[ext_resource type="Script" path="res://resources/ability/bonus_condition.gd" id="2_abtqg"]
+[ext_resource type="Script" path="res://resources/ability/cancel_condition.gd" id="3_wi60x"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="4_08si1"]
+[ext_resource type="Script" path="res://resources/ability/time_cooldown.gd" id="5_68akt"]
+[ext_resource type="Script" path="res://resources/effect/apply_status_effect.gd" id="6_xt1pi"]
+[ext_resource type="Resource" path="res://content/statuses/bulwark.tres" id="7_ca2pf"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="8_vljg1"]
+
+[sub_resource type="Resource" id="Resource_ybscg"]
+script = ExtResource("3_wi60x")
+
+[sub_resource type="Resource" id="Resource_c2v2h"]
+script = ExtResource("1_jycpd")
+bonus_name = &"steadfast"
+conditions = Array[ExtResource("2_abtqg")]([SubResource("Resource_ybscg")])
+special_charge = 20.0
+
+[sub_resource type="Resource" id="Resource_6qujc"]
+script = ExtResource("5_68akt")
+seconds = 20.0
+
+[sub_resource type="Resource" id="Resource_o4ci1"]
+script = ExtResource("6_xt1pi")
+status = ExtResource("7_ca2pf")
+
+[resource]
+script = ExtResource("8_vljg1")
+id = &"bulwark"
+display_name = "Bulwark"
+targeting = 2
+cast_time = 0.2
+recovery = 0.4
+cooldown = SubResource("Resource_6qujc")
+effects = Array[ExtResource("4_08si1")]([SubResource("Resource_o4ci1")])
+bonuses = Array[ExtResource("1_jycpd")]([SubResource("Resource_c2v2h")])

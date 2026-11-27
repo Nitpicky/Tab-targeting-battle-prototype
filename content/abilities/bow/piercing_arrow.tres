@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/shape/shape_def.gd" id="1_ll4rm"]
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="2_pn6j3"]
+[ext_resource type="Script" path="res://resources/ability/bonus_condition.gd" id="3_cfg8j"]
+[ext_resource type="Script" path="res://resources/ability/cancel_condition.gd" id="4_grcie"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="5_w58lh"]
+[ext_resource type="Script" path="res://resources/ability/time_cooldown.gd" id="6_qdbpf"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="7_2220v"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="8_dqqkm"]
+
+[sub_resource type="Resource" id="Resource_po6mj"]
+script = ExtResource("1_ll4rm")
+kind = 2
+radius = 0.0
+length = 20.0
+width = 1.5
+
+[sub_resource type="Resource" id="Resource_qphra"]
+script = ExtResource("4_grcie")
+from = 1
+
+[sub_resource type="Resource" id="Resource_r8i2g"]
+script = ExtResource("2_pn6j3")
+bonus_name = &"art_chain"
+conditions = Array[ExtResource("3_cfg8j")]([SubResource("Resource_qphra")])
+damage_multiplier = 1.4
+special_charge = 25.0
+
+[sub_resource type="Resource" id="Resource_4531m"]
+script = ExtResource("6_qdbpf")
+seconds = 7.0
+
+[sub_resource type="Resource" id="Resource_5ps8v"]
+script = ExtResource("7_2220v")
+power = 1.6
+
+[resource]
+script = ExtResource("8_dqqkm")
+id = &"piercing_arrow"
+display_name = "Piercing Arrow"
+max_range = 18.0
+area = SubResource("Resource_po6mj")
+area_origin = 1
+cast_time = 0.4
+cooldown = SubResource("Resource_4531m")
+effects = Array[ExtResource("5_w58lh")]([SubResource("Resource_5ps8v")])
+bonuses = Array[ExtResource("2_pn6j3")]([SubResource("Resource_r8i2g")])

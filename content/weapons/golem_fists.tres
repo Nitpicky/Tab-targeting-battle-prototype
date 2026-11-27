@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponKitDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="1_pe2yq"]
+[ext_resource type="Resource" path="res://content/abilities/golem/auto_1.tres" id="2_wduin"]
+[ext_resource type="Resource" path="res://content/abilities/golem/auto_2.tres" id="3_dh0xk"]
+[ext_resource type="Script" path="res://resources/kit/weapon_kit_def.gd" id="4_m14h2"]
+
+[resource]
+script = ExtResource("4_m14h2")
+id = &"golem_fists"
+display_name = "Golem Fists"
+auto_chain = Array[ExtResource("1_pe2yq")]([ExtResource("2_wduin"), ExtResource("3_dh0xk")])
+auto_windup = 0.8

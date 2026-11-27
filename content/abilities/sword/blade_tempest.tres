@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/shape/shape_def.gd" id="1_xv0kl"]
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="2_tdax1"]
+[ext_resource type="Script" path="res://resources/ability/special_gauge_cooldown.gd" id="3_tjp1i"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="4_k1hhp"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="5_wb5sx"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="6_s13q1"]
+
+[sub_resource type="Resource" id="Resource_88c03"]
+script = ExtResource("1_xv0kl")
+radius = 6.0
+
+[sub_resource type="Resource" id="Resource_0pjwm"]
+script = ExtResource("3_tjp1i")
+
+[sub_resource type="Resource" id="Resource_li3lp"]
+script = ExtResource("5_wb5sx")
+power = 6.0
+
+[resource]
+script = ExtResource("6_s13q1")
+id = &"blade_tempest"
+display_name = "Blade Tempest"
+targeting = 3
+area = SubResource("Resource_88c03")
+area_origin = 1
+cast_time = 0.8
+recovery = 0.8
+cooldown = SubResource("Resource_0pjwm")
+effects = Array[ExtResource("4_k1hhp")]([SubResource("Resource_li3lp")])

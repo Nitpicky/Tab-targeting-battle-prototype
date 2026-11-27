@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="StatusDef" format=3]
+
+[ext_resource type="Script" path="res://resources/stats/stat_modifier.gd" id="1_mf5j6"]
+[ext_resource type="Script" path="res://resources/status/status_def.gd" id="2_fk71h"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="3_shwxr"]
+
+[sub_resource type="Resource" id="Resource_sari3"]
+script = ExtResource("1_mf5j6")
+stat = &"move_speed"
+percent = -0.4
+
+[resource]
+script = ExtResource("2_fk71h")
+id = &"crippled"
+display_name = "Crippled"
+is_debuff = true
+color = Color(0.6, 0.3, 0.8, 1)
+duration = 6.0
+modifiers = Array[ExtResource("1_mf5j6")]([SubResource("Resource_sari3")])

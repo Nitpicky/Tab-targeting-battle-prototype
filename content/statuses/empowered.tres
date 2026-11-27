@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="StatusDef" format=3]
+
+[ext_resource type="Script" path="res://resources/stats/stat_modifier.gd" id="1_gel1i"]
+[ext_resource type="Script" path="res://resources/status/status_def.gd" id="2_xefjx"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="3_1os2t"]
+
+[sub_resource type="Resource" id="Resource_ip47b"]
+script = ExtResource("1_gel1i")
+percent = 0.25
+
+[resource]
+script = ExtResource("2_xefjx")
+id = &"empowered"
+display_name = "Empowered"
+color = Color(1, 0.6, 0.2, 1)
+duration = 10.0
+modifiers = Array[ExtResource("1_gel1i")]([SubResource("Resource_ip47b")])

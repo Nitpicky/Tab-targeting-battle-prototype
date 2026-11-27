@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="1_32kb7"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="2_bpna3"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="3_jfcj5"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="4_8j6ma"]
+
+[sub_resource type="Resource" id="Resource_htes0"]
+script = ExtResource("3_jfcj5")
+power = 0.5
+
+[resource]
+script = ExtResource("4_8j6ma")
+id = &"scrap_auto_1"
+display_name = "Scratch"
+max_range = 2.5
+cast_time = 0.25
+recovery = 0.6
+on_gcd = false
+effects = Array[ExtResource("2_bpna3")]([SubResource("Resource_htes0")])

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CombatantDef" format=3]
+
+[ext_resource type="Resource" path="res://content/rotations/scrapling.tres" id="1_53p7d"]
+[ext_resource type="Script" path="res://resources/kit/combatant_def.gd" id="2_hriaw"]
+[ext_resource type="Script" path="res://resources/stats/stat_block.gd" id="3_p6q03"]
+[ext_resource type="Script" path="res://resources/kit/weapon_kit_def.gd" id="4_rv2ec"]
+[ext_resource type="Resource" path="res://content/weapons/scrapling_claws.tres" id="5_s3jlb"]
+
+[sub_resource type="Resource" id="Resource_o22n6"]
+script = ExtResource("3_p6q03")
+max_hp = 6000.0
+attack = 80.0
+defense = 30.0
+crit_rate = 0.05
+move_speed = 5.0
+
+[resource]
+script = ExtResource("2_hriaw")
+id = &"scrapling"
+display_name = "Scrapling"
+team = 1
+controller = &"enemy_ai"
+stats = SubResource("Resource_o22n6")
+weapons = Array[ExtResource("4_rv2ec")]([ExtResource("5_s3jlb")])
+ai_rotation = ExtResource("1_53p7d")
+uses_enmity_table = true
+aggro_radius = 10.0
+respawn_delay = 8.0
+body_color = Color(0.75, 0.55, 0.2, 1)
+body_radius = 0.5
+body_height = 1.2

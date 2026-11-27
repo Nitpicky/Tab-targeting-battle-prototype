@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="1_pqpi6"]
+[ext_resource type="Script" path="res://resources/ability/bonus_condition.gd" id="2_hcml0"]
+[ext_resource type="Script" path="res://resources/ability/positional_condition.gd" id="3_ef6xm"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="4_gtite"]
+[ext_resource type="Script" path="res://resources/ability/time_cooldown.gd" id="5_uiarj"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="6_g32l7"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="7_0lwrk"]
+
+[sub_resource type="Resource" id="Resource_0xetf"]
+script = ExtResource("3_ef6xm")
+required = 0
+
+[sub_resource type="Resource" id="Resource_27yuy"]
+script = ExtResource("1_pqpi6")
+bonus_name = &"frontal_bash"
+conditions = Array[ExtResource("2_hcml0")]([SubResource("Resource_0xetf")])
+damage_multiplier = 1.2
+special_charge = 25.0
+
+[sub_resource type="Resource" id="Resource_eq1tk"]
+script = ExtResource("5_uiarj")
+seconds = 8.0
+
+[sub_resource type="Resource" id="Resource_vy0lr"]
+script = ExtResource("6_g32l7")
+power = 1.2
+
+[resource]
+script = ExtResource("7_0lwrk")
+id = &"shield_bash"
+display_name = "Shield Bash"
+cooldown = SubResource("Resource_eq1tk")
+effects = Array[ExtResource("4_gtite")]([SubResource("Resource_vy0lr")])
+bonuses = Array[ExtResource("1_pqpi6")]([SubResource("Resource_27yuy")])

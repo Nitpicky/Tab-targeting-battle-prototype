@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/shape/shape_def.gd" id="1_6h1p1"]
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="2_y0cxu"]
+[ext_resource type="Script" path="res://resources/ability/bonus_condition.gd" id="3_4v8l2"]
+[ext_resource type="Script" path="res://resources/ability/cancel_condition.gd" id="4_msonk"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="5_n3i6p"]
+[ext_resource type="Script" path="res://resources/ability/auto_charge_cooldown.gd" id="6_830py"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="7_hehsc"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="8_k3udh"]
+
+[sub_resource type="Resource" id="Resource_bj7bc"]
+script = ExtResource("1_6h1p1")
+radius = 4.0
+
+[sub_resource type="Resource" id="Resource_847h4"]
+script = ExtResource("4_msonk")
+from = 0
+
+[sub_resource type="Resource" id="Resource_8m5oa"]
+script = ExtResource("2_y0cxu")
+bonus_name = &"whirl_cancel"
+conditions = Array[ExtResource("3_4v8l2")]([SubResource("Resource_847h4")])
+special_charge = 20.0
+
+[sub_resource type="Resource" id="Resource_vhoja"]
+script = ExtResource("6_830py")
+hits_required = 5
+
+[sub_resource type="Resource" id="Resource_t4tnw"]
+script = ExtResource("7_hehsc")
+power = 1.5
+
+[resource]
+script = ExtResource("8_k3udh")
+id = &"whirlwind"
+display_name = "Whirlwind"
+targeting = 3
+area = SubResource("Resource_bj7bc")
+area_origin = 1
+cast_time = 0.4
+recovery = 0.6
+cooldown = SubResource("Resource_vhoja")
+effects = Array[ExtResource("5_n3i6p")]([SubResource("Resource_t4tnw")])
+bonuses = Array[ExtResource("2_y0cxu")]([SubResource("Resource_8m5oa")])

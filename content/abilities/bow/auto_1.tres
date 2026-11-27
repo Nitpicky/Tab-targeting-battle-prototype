@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="1_l2k3e"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="2_qdgrk"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="3_87s3l"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="4_k77wq"]
+
+[sub_resource type="Resource" id="Resource_o5ghh"]
+script = ExtResource("3_87s3l")
+power = 0.45
+
+[resource]
+script = ExtResource("4_k77wq")
+id = &"bow_auto_1"
+display_name = "Quick Shot"
+max_range = 18.0
+recovery = 0.4
+on_gcd = false
+effects = Array[ExtResource("2_qdgrk")]([SubResource("Resource_o5ghh")])

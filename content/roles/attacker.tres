@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RoleDef" format=3]
+
+[ext_resource type="Script" path="res://resources/kit/role_def.gd" id="1_g0dk1"]
+[ext_resource type="Script" path="res://resources/stats/stat_modifier.gd" id="2_4kmgc"]
+
+[sub_resource type="Resource" id="Resource_cw3un"]
+script = ExtResource("2_4kmgc")
+stat = &"damage_dealt_mult"
+percent = 0.2
+
+[resource]
+script = ExtResource("1_g0dk1")
+id = &"attacker"
+display_name = "Attacker"
+color = Color(1, 0.45, 0.3, 1)
+stat_modifiers = Array[ExtResource("2_4kmgc")]([SubResource("Resource_cw3un")])

@@ -1,0 +1,6 @@
+.godot/
+*.import
+/android/
+.DS_Store
+# GodotSteam binaries are installed locally, not committed (see modules/steam/CLAUDE.md)
+/addons/godotsteam/

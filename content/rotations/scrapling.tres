@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AbilityRotationDef" format=3]
+
+[ext_resource type="Script" path="res://resources/kit/rotation_entry.gd" id="1_aihfl"]
+[ext_resource type="Resource" path="res://content/abilities/scrapling/spit.tres" id="2_g53e3"]
+[ext_resource type="Script" path="res://resources/kit/ability_rotation_def.gd" id="3_1aj4w"]
+
+[sub_resource type="Resource" id="Resource_64onf"]
+script = ExtResource("1_aihfl")
+ability = ExtResource("2_g53e3")
+initial_delay = 5.0
+
+[resource]
+script = ExtResource("3_1aj4w")
+entries = Array[ExtResource("1_aihfl")]([SubResource("Resource_64onf")])

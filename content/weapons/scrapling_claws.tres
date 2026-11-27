@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="WeaponKitDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="1_cnqfw"]
+[ext_resource type="Resource" path="res://content/abilities/scrapling/auto_1.tres" id="2_1gbol"]
+[ext_resource type="Resource" path="res://content/abilities/scrapling/auto_2.tres" id="3_ionr2"]
+[ext_resource type="Resource" path="res://content/abilities/scrapling/auto_3.tres" id="4_68sm2"]
+[ext_resource type="Script" path="res://resources/kit/weapon_kit_def.gd" id="5_uhvif"]
+
+[resource]
+script = ExtResource("5_uhvif")
+id = &"scrapling_claws"
+display_name = "Claws"
+auto_chain = Array[ExtResource("1_cnqfw")]([ExtResource("2_1gbol"), ExtResource("3_ionr2"), ExtResource("4_68sm2")])

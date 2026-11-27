@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="1_x4ihm"]
+[ext_resource type="Script" path="res://resources/ability/bonus_condition.gd" id="2_04chb"]
+[ext_resource type="Script" path="res://resources/ability/positional_condition.gd" id="3_3r8mw"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="4_vev5m"]
+[ext_resource type="Script" path="res://resources/ability/time_cooldown.gd" id="5_o6ky0"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="6_1if1u"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="7_2ifno"]
+
+[sub_resource type="Resource" id="Resource_lrknt"]
+script = ExtResource("3_3r8mw")
+
+[sub_resource type="Resource" id="Resource_dgc1d"]
+script = ExtResource("1_x4ihm")
+bonus_name = &"back_attack"
+conditions = Array[ExtResource("2_04chb")]([SubResource("Resource_lrknt")])
+damage_multiplier = 1.5
+special_charge = 35.0
+
+[sub_resource type="Resource" id="Resource_xw5nk"]
+script = ExtResource("5_o6ky0")
+seconds = 8.0
+
+[sub_resource type="Resource" id="Resource_ftrwc"]
+script = ExtResource("6_1if1u")
+power = 1.8
+
+[resource]
+script = ExtResource("7_2ifno")
+id = &"backstab_flurry"
+display_name = "Backstab Flurry"
+cast_time = 0.4
+recovery = 0.6
+cooldown = SubResource("Resource_xw5nk")
+effects = Array[ExtResource("4_vev5m")]([SubResource("Resource_ftrwc")])
+bonuses = Array[ExtResource("1_x4ihm")]([SubResource("Resource_dgc1d")])

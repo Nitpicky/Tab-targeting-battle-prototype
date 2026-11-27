@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ClassKitDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="1_aotqd"]
+[ext_resource type="Resource" path="res://content/abilities/striker/lunge.tres" id="2_7aq6e"]
+[ext_resource type="Resource" path="res://content/abilities/striker/sunder.tres" id="3_hrqpk"]
+[ext_resource type="Resource" path="res://content/abilities/striker/adrenaline.tres" id="4_hf3iu"]
+[ext_resource type="Resource" path="res://content/roles/attacker.tres" id="5_bghum"]
+[ext_resource type="Script" path="res://resources/kit/class_kit_def.gd" id="6_w4hbu"]
+
+[resource]
+script = ExtResource("6_w4hbu")
+id = &"striker"
+display_name = "Striker"
+arts = Array[ExtResource("1_aotqd")]([ExtResource("2_7aq6e"), ExtResource("3_hrqpk"), ExtResource("4_hf3iu")])
+role = ExtResource("5_bghum")

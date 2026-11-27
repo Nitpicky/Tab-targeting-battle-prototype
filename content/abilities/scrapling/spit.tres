@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/shape/shape_def.gd" id="1_bssvg"]
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="2_ixb2e"]
+[ext_resource type="Script" path="res://resources/ability/time_cooldown.gd" id="3_rgthl"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="4_elqwm"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="5_x27d3"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="6_u2a73"]
+
+[sub_resource type="Resource" id="Resource_xhsn8"]
+script = ExtResource("1_bssvg")
+radius = 3.0
+
+[sub_resource type="Resource" id="Resource_ohqo2"]
+script = ExtResource("3_rgthl")
+seconds = 12.0
+
+[sub_resource type="Resource" id="Resource_6w7si"]
+script = ExtResource("5_x27d3")
+power = 2.0
+
+[resource]
+script = ExtResource("6_u2a73")
+id = &"spit"
+display_name = "Acid Spit"
+max_range = 25.0
+area = SubResource("Resource_xhsn8")
+area_origin = 2
+telegraphed = true
+cast_time = 1.8
+recovery = 0.6
+on_gcd = false
+cooldown = SubResource("Resource_ohqo2")
+effects = Array[ExtResource("4_elqwm")]([SubResource("Resource_6w7si")])

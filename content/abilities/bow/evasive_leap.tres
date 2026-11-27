@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="1_rt0ew"]
+[ext_resource type="Script" path="res://resources/ability/time_cooldown.gd" id="2_i3avp"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="3_v5s50"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="4_3m205"]
+[ext_resource type="Script" path="res://resources/effect/displace_effect.gd" id="5_h5w1u"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="6_fugbf"]
+
+[sub_resource type="Resource" id="Resource_aprt1"]
+script = ExtResource("2_i3avp")
+seconds = 10.0
+
+[sub_resource type="Resource" id="Resource_skwbc"]
+script = ExtResource("4_3m205")
+
+[sub_resource type="Resource" id="Resource_76yyl"]
+script = ExtResource("5_h5w1u")
+direction = 1
+distance = 5.0
+recipient = 1
+
+[resource]
+script = ExtResource("6_fugbf")
+id = &"evasive_leap"
+display_name = "Evasive Leap"
+max_range = 18.0
+cast_time = 0.2
+recovery = 0.4
+cooldown = SubResource("Resource_aprt1")
+effects = Array[ExtResource("3_v5s50")]([SubResource("Resource_skwbc"), SubResource("Resource_76yyl")])

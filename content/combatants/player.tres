@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CombatantDef" format=3]
+
+[ext_resource type="Resource" path="res://content/class_kits/guardian.tres" id="1_3h7y8"]
+[ext_resource type="Script" path="res://resources/kit/combatant_def.gd" id="2_cqtfo"]
+[ext_resource type="Script" path="res://resources/stats/stat_block.gd" id="3_sfq4a"]
+[ext_resource type="Script" path="res://resources/kit/weapon_kit_def.gd" id="4_d6cx0"]
+[ext_resource type="Resource" path="res://content/weapons/sword.tres" id="5_5ap7v"]
+[ext_resource type="Resource" path="res://content/weapons/bow.tres" id="6_mj2un"]
+
+[sub_resource type="Resource" id="Resource_gdx00"]
+script = ExtResource("3_sfq4a")
+
+[resource]
+script = ExtResource("2_cqtfo")
+id = &"player"
+display_name = "Player"
+controller = &"player"
+stats = SubResource("Resource_gdx00")
+weapons = Array[ExtResource("4_d6cx0")]([ExtResource("5_5ap7v"), ExtResource("6_mj2un")])
+class_kit = ExtResource("1_3h7y8")
+body_color = Color(0.3, 0.55, 1, 1)

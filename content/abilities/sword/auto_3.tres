@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="1_6dan7"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="2_j5tqn"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="3_1ar2p"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="4_n68v6"]
+
+[sub_resource type="Resource" id="Resource_g2sep"]
+script = ExtResource("3_1ar2p")
+
+[resource]
+script = ExtResource("4_n68v6")
+id = &"sword_auto_3"
+display_name = "Finisher"
+cast_time = 0.35
+recovery = 0.65
+on_gcd = false
+effects = Array[ExtResource("2_j5tqn")]([SubResource("Resource_g2sep")])

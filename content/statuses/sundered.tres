@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="StatusDef" format=3]
+
+[ext_resource type="Script" path="res://resources/stats/stat_modifier.gd" id="1_xdsvk"]
+[ext_resource type="Script" path="res://resources/status/status_def.gd" id="2_jvu3x"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="3_3tww8"]
+
+[sub_resource type="Resource" id="Resource_vb16b"]
+script = ExtResource("1_xdsvk")
+stat = &"defense"
+percent = -0.3
+
+[resource]
+script = ExtResource("2_jvu3x")
+id = &"sundered"
+display_name = "Sundered"
+is_debuff = true
+color = Color(0.8, 0.3, 0.3, 1)
+duration = 10.0
+modifiers = Array[ExtResource("1_xdsvk")]([SubResource("Resource_vb16b")])

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="1_24650"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="2_8w28e"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="3_duaik"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="4_ibnl2"]
+
+[sub_resource type="Resource" id="Resource_0dugv"]
+script = ExtResource("3_duaik")
+power = 0.8
+
+[resource]
+script = ExtResource("4_ibnl2")
+id = &"bow_auto_4"
+display_name = "Power Shot"
+max_range = 18.0
+cast_time = 0.45
+recovery = 0.6
+on_gcd = false
+effects = Array[ExtResource("2_8w28e")]([SubResource("Resource_0dugv")])

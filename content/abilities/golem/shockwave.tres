@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/shape/shape_def.gd" id="1_slske"]
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="2_xonyq"]
+[ext_resource type="Script" path="res://resources/ability/time_cooldown.gd" id="3_jhmwm"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="4_m7no6"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="5_hly4b"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="6_smpem"]
+
+[sub_resource type="Resource" id="Resource_yda1i"]
+script = ExtResource("1_slske")
+kind = 3
+radius = 12.0
+inner_radius = 4.0
+
+[sub_resource type="Resource" id="Resource_87ilf"]
+script = ExtResource("3_jhmwm")
+seconds = 22.0
+
+[sub_resource type="Resource" id="Resource_8cspr"]
+script = ExtResource("5_hly4b")
+power = 4.0
+
+[resource]
+script = ExtResource("6_smpem")
+id = &"shockwave"
+display_name = "Shockwave"
+max_range = 25.0
+area = SubResource("Resource_yda1i")
+area_origin = 1
+telegraphed = true
+cast_time = 3.0
+recovery = 0.6
+on_gcd = false
+cooldown = SubResource("Resource_87ilf")
+effects = Array[ExtResource("4_m7no6")]([SubResource("Resource_8cspr")])

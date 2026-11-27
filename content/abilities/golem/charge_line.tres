@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/shape/shape_def.gd" id="1_d3yjh"]
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="2_c2y0h"]
+[ext_resource type="Script" path="res://resources/ability/time_cooldown.gd" id="3_kbnqq"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="4_bdk3i"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="5_mvkhb"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="6_aj7se"]
+
+[sub_resource type="Resource" id="Resource_rmnit"]
+script = ExtResource("1_d3yjh")
+kind = 2
+radius = 0.0
+length = 14.0
+width = 3.0
+
+[sub_resource type="Resource" id="Resource_6s1hd"]
+script = ExtResource("3_kbnqq")
+seconds = 15.0
+
+[sub_resource type="Resource" id="Resource_so7ov"]
+script = ExtResource("5_mvkhb")
+power = 3.0
+
+[resource]
+script = ExtResource("6_aj7se")
+id = &"charge_line"
+display_name = "Rending Line"
+max_range = 25.0
+area = SubResource("Resource_rmnit")
+area_origin = 1
+telegraphed = true
+cast_time = 2.0
+recovery = 0.6
+on_gcd = false
+cooldown = SubResource("Resource_6s1hd")
+effects = Array[ExtResource("4_bdk3i")]([SubResource("Resource_so7ov")])

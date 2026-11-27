@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="1_gqwcn"]
+[ext_resource type="Script" path="res://resources/ability/bonus_condition.gd" id="2_1siyd"]
+[ext_resource type="Script" path="res://resources/ability/cancel_condition.gd" id="3_qy65o"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="4_w735i"]
+[ext_resource type="Script" path="res://resources/ability/time_cooldown.gd" id="5_kpdto"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="6_12x1a"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="7_v8gna"]
+
+[sub_resource type="Resource" id="Resource_hrpvm"]
+script = ExtResource("3_qy65o")
+
+[sub_resource type="Resource" id="Resource_xenv0"]
+script = ExtResource("1_gqwcn")
+bonus_name = &"cancel_edge"
+conditions = Array[ExtResource("2_1siyd")]([SubResource("Resource_hrpvm")])
+damage_multiplier = 1.3
+special_charge = 25.0
+
+[sub_resource type="Resource" id="Resource_x1hq3"]
+script = ExtResource("5_kpdto")
+
+[sub_resource type="Resource" id="Resource_r7ysl"]
+script = ExtResource("6_12x1a")
+power = 2.0
+
+[resource]
+script = ExtResource("7_v8gna")
+id = &"rising_slash"
+display_name = "Rising Slash"
+recovery = 0.6
+cancel_window = 0.5
+cooldown = SubResource("Resource_x1hq3")
+effects = Array[ExtResource("4_w735i")]([SubResource("Resource_r7ysl")])
+bonuses = Array[ExtResource("1_gqwcn")]([SubResource("Resource_xenv0")])

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="1_tlc0m"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="2_critl"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="3_ikg6k"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="4_hhphb"]
+
+[sub_resource type="Resource" id="Resource_omy2p"]
+script = ExtResource("3_ikg6k")
+power = 0.7
+
+[resource]
+script = ExtResource("4_hhphb")
+id = &"sword_auto_2"
+display_name = "Cross Slash"
+cast_time = 0.25
+recovery = 0.45
+on_gcd = false
+effects = Array[ExtResource("2_critl")]([SubResource("Resource_omy2p")])

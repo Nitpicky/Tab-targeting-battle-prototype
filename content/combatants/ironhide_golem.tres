@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CombatantDef" format=3]
+
+[ext_resource type="Resource" path="res://content/rotations/golem.tres" id="1_8264o"]
+[ext_resource type="Script" path="res://resources/kit/combatant_def.gd" id="2_54c01"]
+[ext_resource type="Script" path="res://resources/stats/stat_block.gd" id="3_p3hca"]
+[ext_resource type="Script" path="res://resources/kit/weapon_kit_def.gd" id="4_jll2v"]
+[ext_resource type="Resource" path="res://content/weapons/golem_fists.tres" id="5_qrcmb"]
+
+[sub_resource type="Resource" id="Resource_3wxmm"]
+script = ExtResource("3_p3hca")
+max_hp = 40000.0
+attack = 120.0
+defense = 80.0
+crit_rate = 0.05
+move_speed = 4.0
+
+[resource]
+script = ExtResource("2_54c01")
+id = &"ironhide_golem"
+display_name = "Ironhide Golem"
+team = 1
+controller = &"enemy_ai"
+stats = SubResource("Resource_3wxmm")
+weapons = Array[ExtResource("4_jll2v")]([ExtResource("5_qrcmb")])
+ai_rotation = ExtResource("1_8264o")
+uses_enmity_table = true
+aggro_radius = 14.0
+respawn_delay = 10.0
+body_color = Color(0.6, 0.25, 0.2, 1)
+body_radius = 1.2
+body_height = 3.5

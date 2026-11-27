@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponKitDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="1_nxu5t"]
+[ext_resource type="Resource" path="res://content/abilities/bow/piercing_arrow.tres" id="2_ra6sv"]
+[ext_resource type="Resource" path="res://content/abilities/bow/crippling_shot.tres" id="3_pffag"]
+[ext_resource type="Resource" path="res://content/abilities/bow/evasive_leap.tres" id="4_sjbug"]
+[ext_resource type="Resource" path="res://content/abilities/bow/auto_1.tres" id="5_0la62"]
+[ext_resource type="Resource" path="res://content/abilities/bow/auto_2.tres" id="6_62ki1"]
+[ext_resource type="Resource" path="res://content/abilities/bow/auto_3.tres" id="7_eu3rj"]
+[ext_resource type="Resource" path="res://content/abilities/bow/auto_4.tres" id="8_od4gp"]
+[ext_resource type="Script" path="res://resources/kit/weapon_kit_def.gd" id="9_ryyuw"]
+[ext_resource type="Resource" path="res://content/abilities/bow/rain_of_arrows.tres" id="10_8jq62"]
+
+[resource]
+script = ExtResource("9_ryyuw")
+id = &"bow"
+display_name = "Bow"
+color = Color(0.6, 0.45, 0.3, 1)
+auto_chain = Array[ExtResource("1_nxu5t")]([ExtResource("5_0la62"), ExtResource("6_62ki1"), ExtResource("7_eu3rj"), ExtResource("8_od4gp")])
+arts = Array[ExtResource("1_nxu5t")]([ExtResource("2_ra6sv"), ExtResource("3_pffag"), ExtResource("4_sjbug")])
+special = ExtResource("10_8jq62")

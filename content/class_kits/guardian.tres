@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ClassKitDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="1_vpyy0"]
+[ext_resource type="Resource" path="res://content/abilities/guardian/provoke.tres" id="2_07yjn"]
+[ext_resource type="Resource" path="res://content/abilities/guardian/shield_bash.tres" id="3_ynsed"]
+[ext_resource type="Resource" path="res://content/abilities/guardian/bulwark.tres" id="4_mbxoc"]
+[ext_resource type="Resource" path="res://content/roles/tank.tres" id="5_jmy6j"]
+[ext_resource type="Script" path="res://resources/kit/class_kit_def.gd" id="6_gfssa"]
+
+[resource]
+script = ExtResource("6_gfssa")
+id = &"guardian"
+display_name = "Guardian"
+arts = Array[ExtResource("1_vpyy0")]([ExtResource("2_07yjn"), ExtResource("3_ynsed"), ExtResource("4_mbxoc")])
+role = ExtResource("5_jmy6j")

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3]
+
+[ext_resource type="Script" path="res://resources/ability/ability_bonus.gd" id="1_2mnpx"]
+[ext_resource type="Script" path="res://resources/ability/bonus_condition.gd" id="2_ngutf"]
+[ext_resource type="Script" path="res://resources/ability/positional_condition.gd" id="3_0cr0w"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="4_tsqjh"]
+[ext_resource type="Script" path="res://resources/ability/auto_charge_cooldown.gd" id="5_3netx"]
+[ext_resource type="Script" path="res://resources/effect/damage_effect.gd" id="6_lm2re"]
+[ext_resource type="Script" path="res://resources/effect/apply_status_effect.gd" id="7_quwph"]
+[ext_resource type="Resource" path="res://content/statuses/sundered.tres" id="8_11ceu"]
+[ext_resource type="Script" path="res://resources/ability/ability_def.gd" id="9_oqtng"]
+
+[sub_resource type="Resource" id="Resource_x7ocs"]
+script = ExtResource("3_0cr0w")
+
+[sub_resource type="Resource" id="Resource_xp36w"]
+script = ExtResource("1_2mnpx")
+bonus_name = &"back_sunder"
+conditions = Array[ExtResource("2_ngutf")]([SubResource("Resource_x7ocs")])
+damage_multiplier = 1.3
+special_charge = 30.0
+
+[sub_resource type="Resource" id="Resource_2ycls"]
+script = ExtResource("5_3netx")
+hits_required = 6
+
+[sub_resource type="Resource" id="Resource_2piuw"]
+script = ExtResource("6_lm2re")
+
+[sub_resource type="Resource" id="Resource_43yxw"]
+script = ExtResource("7_quwph")
+status = ExtResource("8_11ceu")
+
+[resource]
+script = ExtResource("9_oqtng")
+id = &"sunder"
+display_name = "Sunder"
+cast_time = 0.35
+cooldown = SubResource("Resource_2ycls")
+effects = Array[ExtResource("4_tsqjh")]([SubResource("Resource_2piuw"), SubResource("Resource_43yxw")])
+bonuses = Array[ExtResource("1_2mnpx")]([SubResource("Resource_xp36w")])

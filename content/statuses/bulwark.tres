@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="StatusDef" format=3]
+
+[ext_resource type="Script" path="res://resources/stats/stat_modifier.gd" id="1_phs6o"]
+[ext_resource type="Script" path="res://resources/status/status_def.gd" id="2_46w0b"]
+[ext_resource type="Script" path="res://resources/effect/effect_def.gd" id="3_6qnor"]
+
+[sub_resource type="Resource" id="Resource_dg0lu"]
+script = ExtResource("1_phs6o")
+stat = &"damage_taken_mult"
+multiplier = 0.5
+
+[resource]
+script = ExtResource("2_46w0b")
+id = &"bulwark"
+display_name = "Bulwark"
+color = Color(0.6, 0.8, 1, 1)
+duration = 8.0
+modifiers = Array[ExtResource("1_phs6o")]([SubResource("Resource_dg0lu")])
