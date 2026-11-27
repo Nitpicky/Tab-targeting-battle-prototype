@@ -72,3 +72,4 @@ scenes/, content/, tests/, tools/  ──►  anything
 
 ## Recap
 - 2026-11-27: Initial prototype covering core, generic resources, all 11 modules, content, arena, smoke + ENet loopback tests, and a module-removal check.
+- 2026-11-27: Added PROTOTYPE `animation` + `feedback` modules (procedural puppets, hit flash/flinch/hit-stop, callouts, cues, shake, telegraph outlines, generated SFX). Revert by deleting both folders, or go back to commit 7fafcf4. Key frames: docs/keyframes.png.

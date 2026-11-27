@@ -22,3 +22,4 @@ Keep this folder small. If something only one feature needs ends up here, it bel
 
 ## Recap
 - 2026-11-27: Created. `NetTransport` moved here from modules/net so Steam doesn't depend on net.
+- 2026-11-27: `fallback_body` (static capsule) can be hidden by visual modules; `body_height()`; new `action_interrupted` event.

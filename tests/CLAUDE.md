@@ -24,3 +24,4 @@ It fails on any `SCRIPT ERROR` or parse error in any log.
 
 ## Recap
 - 2026-11-27: Created. A mutation check (breaking chain preservation) correctly fails the smoke test.
+- 2026-11-27: Added `test_animation_and_feedback` (PROTOTYPE, skips if those modules are absent; delete it with them).

@@ -167,7 +167,8 @@ func _push_feed(line: String) -> void:
 
 
 func _float_text(target: Combatant, text: String, color: Color) -> void:
-	if Entities.world_root == null:
+	# A richer floating-text provider (feedback module) replaces these numbers.
+	if Entities.world_root == null or Services.has_service(&"floating_text"):
 		return
 	var l := Label3D.new()
 	l.text = text

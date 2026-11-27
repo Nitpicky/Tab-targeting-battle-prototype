@@ -17,3 +17,4 @@
 
 ## Recap
 - 2026-11-27: Created. Snapshots are chunked after an MTU warning.
+- 2026-11-27: Now also forwards `ability_resolved` and `action_interrupted`, so animations sync on clients.

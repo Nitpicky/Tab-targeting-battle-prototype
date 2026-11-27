@@ -22,3 +22,4 @@
 
 ## Recap
 - 2026-11-27: Created: XC3 autos with windup, looping chains, AUTO/ART cancels that keep the chain, rooting, all 3 cooldown rules, the shared Special gauge, and Torna-style weapon swap (10 s, resets the chain).
+- 2026-11-27: Emits `action_interrupted`; `windup_ratio()` added and replicated as `wu` for windup cues.

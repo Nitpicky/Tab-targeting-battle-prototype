@@ -238,6 +238,15 @@ func open_cancel_type() -> int:
 	return int(_view.get("cw", NONE))
 
 
+## 0..1 progress of the stand-still windup before the next auto-attack.
+func windup_ratio() -> float:
+	var w := current_weapon()
+	if w == null or w.auto_windup <= 0.0:
+		return 1.0
+	var v := windup if combatant.is_authority() else float(_view.get("wu", 0.0))
+	return clampf(v / w.auto_windup, 0.0, 1.0)
+
+
 func chain_length() -> int:
 	var w := current_weapon()
 	return w.auto_chain.size() if w else 0
@@ -257,7 +266,7 @@ func get_net_state() -> Dictionary:
 	var a := _action
 	return {
 		"w": active_weapon, "c": chain_index, "sg": special_gauge, "sw": swap_cooldown, "cd": cd,
-		"cw": open_cancel_type(),
+		"cw": open_cancel_type(), "wu": windup,
 		"a": String(a.ability.id) if a else "", "an": a.ability.display_name if a else "",
 		"au": a.is_auto if a else false, "ae": a.elapsed if a else 0.0, "ac": a.ability.cast_time if a else 0.0,
 	}
@@ -393,6 +402,8 @@ func _end_action() -> void:
 	_action = null
 	if not a.is_auto:
 		combatant.action_locked = false
+	if a.elapsed < a.ability.total_duration():
+		EventBus.action_interrupted.emit(combatant.entity_id, a.ability.id)
 	if not a.resolved and a.ability.telegraphed and a.ability.area:
 		EventBus.telegraph_resolved.emit(combatant.entity_id, a.ability.id)
 

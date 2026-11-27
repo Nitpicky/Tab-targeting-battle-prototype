@@ -44,6 +44,8 @@ var _net_max_hp := 0
 var _net_move_speed := 0.0
 var _net_status_ids: Array = []
 var _body_mat: StandardMaterial3D
+## Plain capsule + nose. Visual modules (animation) may hide it and draw their own body.
+var fallback_body: Node3D
 
 
 ## Call before adding to the tree.
@@ -122,6 +124,10 @@ func move_speed() -> float:
 
 func hp_ratio() -> float:
 	return clampf(float(hp) / float(max_hp()), 0.0, 1.0)
+
+
+func body_height() -> float:
+	return maxf(def.body_height, def.body_radius * 2.0)
 
 
 func body_radius() -> float:
@@ -310,6 +316,9 @@ func _build_body() -> void:
 	col.position.y = height * 0.5
 	add_child(col)
 
+	fallback_body = Node3D.new()
+	fallback_body.name = "FallbackBody"
+	add_child(fallback_body)
 	var body := MeshInstance3D.new()
 	var mesh := CapsuleMesh.new()
 	mesh.radius = def.body_radius
@@ -319,7 +328,7 @@ func _build_body() -> void:
 	mesh.material = _body_mat
 	body.mesh = mesh
 	body.position.y = height * 0.5
-	add_child(body)
+	fallback_body.add_child(body)
 
 	# "Nose" so facing (and therefore back/side attacks) is readable.
 	var nose := MeshInstance3D.new()
@@ -330,7 +339,7 @@ func _build_body() -> void:
 	box.material = nose_mat
 	nose.mesh = box
 	nose.position = Vector3(0.0, height * 0.75, -def.body_radius)
-	add_child(nose)
+	fallback_body.add_child(nose)
 
 	var label := Label3D.new()
 	label.text = def.display_name

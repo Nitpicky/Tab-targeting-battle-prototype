@@ -17,6 +17,7 @@ const FORWARDED_EVENTS := {
 	&"cancel_performed": 3, &"bonus_triggered": 3, &"telegraph_started": 6,
 	&"telegraph_resolved": 2, &"weapon_swapped": 2, &"combatant_died": 1,
 	&"combatant_respawned": 1, &"auto_chain_advanced": 2,
+	&"ability_resolved": 2, &"action_interrupted": 2,
 }
 
 var service: NetService
@@ -130,6 +131,8 @@ func _hook_events() -> void:
 	EventBus.combatant_died.connect(func(a): _forward(&"combatant_died", [a]))
 	EventBus.combatant_respawned.connect(func(a): _forward(&"combatant_respawned", [a]))
 	EventBus.auto_chain_advanced.connect(func(a, b): _forward(&"auto_chain_advanced", [a, b]))
+	EventBus.ability_resolved.connect(func(a, b): _forward(&"ability_resolved", [a, b]))
+	EventBus.action_interrupted.connect(func(a, b): _forward(&"action_interrupted", [a, b]))
 
 
 # --- client -> server (the ONLY any_peer RPCs) -------------------------------------------

@@ -16,6 +16,8 @@ signal enmity_generated(source_id: int, target_id: int, amount: float)
 signal status_applied(target_id: int, status_id: StringName)
 signal ability_started(caster_id: int, ability_id: StringName, cast_time: float, is_auto: bool)
 signal ability_resolved(caster_id: int, ability_id: StringName)
+## An action ended early (auto interrupted by movement, Art cut short by a cancel, death).
+signal action_interrupted(caster_id: int, ability_id: StringName)
 signal auto_chain_advanced(caster_id: int, next_step: int)
 ## cancel_type is CombatTypes.CancelType.
 signal cancel_performed(caster_id: int, cancel_type: int, ability_id: StringName)

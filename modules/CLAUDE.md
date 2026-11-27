@@ -28,3 +28,4 @@ Each folder containing a `module.gd` (extends `GameModule`) is a module, discove
 
 ## Recap
 - 2026-11-27: Created the 11 modules and verified each can be removed on its own.
+- 2026-11-27: Added the PROTOTYPE modules `animation` (key `puppet`) and `feedback` (services `floating_text`, `feedback_settings`). Both verified removable.

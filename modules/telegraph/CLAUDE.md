@@ -6,3 +6,4 @@ the combat module using the same `ShapeDef`, so what you see is what hits.
 
 ## Recap
 - 2026-11-27: Created (circle, cone, line, donut).
+- 2026-11-27: Dictionary lookups typed as Variant (freed-decal crash fix).

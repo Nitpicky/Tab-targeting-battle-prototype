@@ -28,7 +28,7 @@ func _run() -> void:
 		test_plain_art_resets_chain, test_art_cancel, test_positional_bonus_and_special,
 		test_auto_charge_art, test_weapon_swap, test_art_roots, test_telegraph_hit_and_dodge,
 		test_enmity_and_tank, test_tank_aura, test_death_and_respawn, test_intent_validation,
-		test_arena_battle,
+		test_animation_and_feedback, test_arena_battle,
 	]
 	var passed := 0
 	for t in tests:
@@ -96,7 +96,7 @@ func test_cooldown_rules() -> void:
 
 func test_module_discovery() -> void:
 	var names := ModuleLoader.module_names()
-	for m in ["combat", "targeting", "enmity", "telegraph", "roles", "ai", "input", "camera", "ui", "net", "steam"]:
+	for m in ["combat", "targeting", "enmity", "telegraph", "roles", "ai", "input", "camera", "ui", "net", "steam", "animation", "feedback"]:
 		check(names.has(m), "module '%s' discovered" % m)
 	check(Services.has_service(&"net"), "net service registered")
 
@@ -404,6 +404,68 @@ func test_intent_validation() -> void:
 			allowed += 1
 	check(allowed == int(IntentRateLimiter.CAPACITY), "rate limiter caps bursts (%d)" % allowed)
 	check(p != null, "player alive")
+
+
+# PROTOTYPE: covers the throwaway animation/feedback modules; delete with them.
+func test_animation_and_feedback() -> void:
+	if ModuleLoader.get_module(&"animation") == null or ModuleLoader.get_module(&"feedback") == null:
+		return
+	var p := spawn_player(Vector3(0, 0, -2))
+	var d := spawn_dummy(Vector3.ZERO)
+	await frames(3)
+	var pp := p.get_component(&"puppet")
+	var dp := d.get_component(&"puppet")
+	check(pp != null and dp != null, "every combatant gets a puppet")
+	check(not p.fallback_body.visible, "puppet hides the fallback capsule")
+	check(Services.has_service(&"floating_text") and Services.has_service(&"feedback_settings"), "feedback services registered")
+	_intent({"type": &"set_target", "target": d.entity_id})
+	d.target_id = p.entity_id
+	await frames(3)
+	check(_find_label("!") != null, "enemy targeting you shows a ! cue")
+	var labels_before := _count_labels()
+	check(_intent({"type": &"use_slot", "slot": CombatTypes.Slot.WEAPON_1}).is_empty(), "Art used")
+	await frames(1)
+	check(pp.is_playing() and pp.current_style() == AnimStyles.Style.OVERHEAD, "Rising Slash plays the overhead swing")
+	await wait_for(func() -> bool: return _damage_to(d.entity_id) > 0, 2.0)
+	await frames(2)
+	check(dp._flash > 0.0 or dp._flinch > 0.0, "hit target flashes / flinches")
+	check(_count_labels() > labels_before, "damage number spawned")
+	await seconds(1.0)
+	check(not pp.is_playing(), "clip ends after recovery")
+	# Auto cancel produces a callout.
+	await wait_for(func() -> bool: return _combat(p).open_cancel_type() == CombatTypes.CancelType.AUTO, 4.0)
+	_intent({"type": &"use_slot", "slot": CombatTypes.Slot.CLASS_2})
+	await frames(2)
+	check(_find_label("AUTO CANCEL!") != null, "AUTO CANCEL! callout shown")
+	# Settings toggle hit-stop off.
+	var settings: Resource = Services.get_service(&"feedback_settings")
+	settings.set(&"hitstop", false)
+	dp._hitstop = 0.0
+	d.apply_damage(10.0, p, &"test")
+	check(dp._hitstop == 0.0, "hit-stop respects the settings toggle")
+	settings.set(&"hitstop", true)
+	# Telegraph outline + death topple.
+	var boss := spawn(_def(BOSS_DEF, {"controller": &"none"}), Vector3(0, 0, -12), 1)
+	await frames(2)
+	boss.target_id = p.entity_id
+	_combat(boss).try_use_ability(boss.def.ai_rotation.entries[3].ability)
+	await frames(2)
+	var outline := ModuleLoader.get_module(&"feedback").get_children().filter(func(n: Node) -> bool: return n is TelegraphOutline)
+	check(not outline.is_empty() and outline[0]._active.size() == 1, "telegraph outline drawn")
+	d.die()
+	await seconds(0.6)
+	check(dp._root.rotation.x > 1.0, "dead combatant topples over")
+
+
+func _count_labels() -> int:
+	return world.find_children("*", "Label3D", true, false).size()
+
+
+func _find_label(text: String) -> Label3D:
+	for l in world.find_children("*", "Label3D", true, false):
+		if (l as Label3D).text.contains(text) and (l as Label3D).visible:
+			return l
+	return null
 
 
 func test_arena_battle() -> void:

@@ -6,3 +6,4 @@ an event feed and floating damage numbers. It is read-only and duck-typed, and w
 
 ## Recap
 - 2026-11-27: Created.
+- 2026-11-27: Floating numbers are skipped while the `floating_text` service exists.

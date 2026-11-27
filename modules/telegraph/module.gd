@@ -33,14 +33,14 @@ func _on_started(caster_id: int, ability_id: StringName, shape: Dictionary, orig
 
 func _on_resolved(caster_id: int, ability_id: StringName) -> void:
 	var key := "%d:%s" % [caster_id, ability_id]
-	var decal: TelegraphDecal = _active.get(key)
+	var decal: Variant = _active.get(key)
 	_active.erase(key)
 	if is_instance_valid(decal):
 		decal.finish()
 
 
 func _remove(key: String) -> void:
-	var decal: TelegraphDecal = _active.get(key)
+	var decal: Variant = _active.get(key)
 	_active.erase(key)
 	if is_instance_valid(decal):
 		decal.queue_free()
